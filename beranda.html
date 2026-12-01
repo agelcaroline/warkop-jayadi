@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block isi %}
+<section class="hero">
+  {% if pengaturan.banner %}
+    <img class="banner" src="{{ url_for('static', filename='uploads/' + pengaturan.banner) }}" alt="Banner perusahaan">
+  {% else %}
+    <div class="banner-placeholder">Banner Perusahaan</div>
+  {% endif %}
+  <div class="company-info">
+    <h1>{{ pengaturan.nama_perusahaan or 'Nama Perusahaan' }}</h1>
+    <p>{{ pengaturan.informasi_perusahaan or 'Informasi perusahaan dapat diisi melalui halaman admin.' }}</p>
+  </div>
+</section>
+
+<section class="section-heading">
+  <div>
+    <p class="eyebrow">DAFTAR PRODUK</p>
+    <h2>Menu Kami</h2>
+  </div>
+  <a class="button" href="{{ url_for('buat_pesanan') }}">Mulai Pesan</a>
+</section>
+
+{% if daftar_menu %}
+<div class="menu-grid">
+  {% for item in daftar_menu %}
+  <article class="menu-card">
+    {% if item.foto %}
+      <img src="{{ url_for('static', filename='uploads/' + item.foto) }}" alt="{{ item.nama }}">
+    {% else %}
+      <div class="menu-image-placeholder">Foto menu</div>
+    {% endif %}
+    <div class="menu-card-body">
+      <h3>{{ item.nama }}</h3>
+      <p>{{ item.deskripsi }}</p>
+      <strong>{{ item.harga|rupiah }}</strong>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <h3>Menu belum tersedia</h3>
+  <p>Silakan masuk ke halaman admin untuk menambahkan menu.</p>
+</div>
+{% endif %}
+{% endblock %}

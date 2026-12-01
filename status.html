@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block judul %}Status Pesanan{% endblock %}
+{% block isi %}
+<div class="status-card">
+  <p class="eyebrow">STATUS PESANAN</p>
+  <h1>{{ pesanan.kode }}</h1>
+  <p>Terima kasih, {{ pesanan.nama_pemesan }}.</p>
+  <div class="status-line"><span>Status pembayaran</span><strong>{{ pesanan.status_pembayaran }}</strong></div>
+  <div class="status-line"><span>Status pesanan</span><strong>{{ pesanan.status_pesanan }}</strong></div>
+  <p class="muted">Simpan kode pesanan ini untuk pengecekan.</p>
+  <a class="button button-secondary" href="{{ url_for('beranda') }}">Kembali ke Beranda</a>
+</div>
+{% endblock %}

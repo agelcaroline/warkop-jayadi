@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block judul %}Login Admin{% endblock %}
+{% block isi %}
+<div class="login-card">
+  <p class="eyebrow">AREA ADMIN</p>
+  <h1>Login Admin</h1>
+  <form method="POST" class="stack-form">
+    <label>Username<input type="text" name="username" required></label>
+    <label>Password<input type="password" name="password" required></label>
+    <button class="button button-wide" type="submit">Masuk</button>
+  </form>
+  <p class="small-note">Akun awal: admin / admin123. Ganti kredensial sebelum digunakan secara publik.</p>
+</div>
+{% endblock %}

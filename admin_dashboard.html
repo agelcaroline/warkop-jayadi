@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block judul %}Dashboard Admin{% endblock %}
+{% block isi %}
+<div class="admin-top">
+  <div><p class="eyebrow">PANEL ADMIN</p><h1>Dashboard Pesanan</h1></div>
+  <a class="button button-secondary" href="{{ url_for('logout_admin') }}">Keluar</a>
+</div>
+<div class="admin-links">
+  <a href="{{ url_for('pengaturan_admin') }}">Pengaturan Perusahaan & QRIS</a>
+  <a href="{{ url_for('menu_admin') }}">Kelola Menu ({{ jumlah_menu }})</a>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Kode</th><th>Pemesan</th><th>Metode</th><th>Total</th><th>Pembayaran</th><th>Pesanan</th><th>Aksi</th></tr></thead>
+  <tbody>
+  {% for p in pesanan %}
+  <tr>
+    <td><strong>{{ p.kode }}</strong><small>{{ p.dibuat_pada }}</small></td>
+    <td>{{ p.nama_pemesan }}<small>{{ p.whatsapp }}</small></td>
+    <td>{{ p.metode }}{% if p.alamat %}<small>{{ p.alamat }}</small>{% endif %}{% if p.waktu_dine_in %}<small>{{ p.waktu_dine_in }}</small>{% endif %}</td>
+    <td>{{ p.total|rupiah }}</td>
+    <td>{{ p.status_pembayaran }}</td>
+    <td>{{ p.status_pesanan }}</td>
+    <td class="actions">
+      <form method="POST" action="{{ url_for('ubah_status_pesanan', pesanan_id=p.id, aksi='verifikasi') }}"><button class="mini-button" type="submit">Verifikasi</button></form>
+      <form method="POST" action="{{ url_for('ubah_status_pesanan', pesanan_id=p.id, aksi='selesai') }}"><button class="mini-button" type="submit">Selesai</button></form>
+      <form method="POST" action="{{ url_for('ubah_status_pesanan', pesanan_id=p.id, aksi='tolak') }}"><button class="mini-button danger" type="submit">Tolak</button></form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="empty-cell">Belum ada pesanan masuk.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block judul %}Kelola Menu{% endblock %}
+{% block isi %}
+<div class="admin-top"><div><p class="eyebrow">PENGELOLAAN MENU</p><h1>Tambah Menu</h1></div><a href="{{ url_for('dashboard_admin') }}">Kembali</a></div>
+<form method="POST" enctype="multipart/form-data" class="form-card stack-form">
+  <label>Nama menu<input type="text" name="nama" required placeholder="Masukkan nama menu"></label>
+  <label>Deskripsi<textarea name="deskripsi" rows="3" placeholder="Masukkan detail menu"></textarea></label>
+  <label>Harga (Rupiah)<input type="number" name="harga" min="0" required placeholder="Contoh: 25000"></label>
+  <label>Foto menu<input type="file" name="foto" accept=".png,.jpg,.jpeg,.webp"></label>
+  <button class="button" type="submit">Tambahkan Menu</button>
+</form>
+<h2 class="list-title">Daftar Menu</h2>
+<div class="admin-menu-list">
+{% for item in daftar_menu %}
+  <div class="admin-menu-row">
+    <div><strong>{{ item.nama }}</strong><p>{{ item.deskripsi }}</p><span>{{ item.harga|rupiah }}</span></div>
+    <form method="POST" action="{{ url_for('hapus_menu', menu_id=item.id) }}" onsubmit="return confirm('Hapus menu ini?')"><button class="mini-button danger" type="submit">Hapus</button></form>
+  </div>
+{% else %}
+  <div class="empty-state">Belum ada menu.</div>
+{% endfor %}
+</div>
+{% endblock %}

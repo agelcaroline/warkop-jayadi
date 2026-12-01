@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block judul %}Pengaturan Website{% endblock %}
+{% block isi %}
+<div class="admin-top"><div><p class="eyebrow">PENGATURAN</p><h1>Informasi Website</h1></div><a href="{{ url_for('dashboard_admin') }}">Kembali</a></div>
+<form method="POST" enctype="multipart/form-data" class="form-card stack-form">
+  <label>Nama perusahaan<input type="text" name="nama_perusahaan" value="{{ pengaturan.nama_perusahaan or '' }}" placeholder="Isi nama perusahaan"></label>
+  <label>Informasi perusahaan<textarea name="informasi_perusahaan" rows="4" placeholder="Tuliskan informasi perusahaan">{{ pengaturan.informasi_perusahaan or '' }}</textarea></label>
+  <label>Banner website (PNG/JPG/WEBP)<input type="file" name="banner" accept=".png,.jpg,.jpeg,.webp"></label>
+  {% if pengaturan.banner %}<p class="small-note">Banner saat ini: {{ pengaturan.banner }}</p>{% endif %}
+  <label>Gambar QRIS (PNG/JPG/WEBP)<input type="file" name="gambar_qris" accept=".png,.jpg,.jpeg,.webp"></label>
+  {% if pengaturan.gambar_qris %}<p class="small-note">QRIS saat ini: {{ pengaturan.gambar_qris }}</p>{% endif %}
+  <button class="button" type="submit">Simpan Pengaturan</button>
+</form>
+{% endblock %}

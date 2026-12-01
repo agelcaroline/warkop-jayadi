@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block judul %}{{ pengaturan.nama_perusahaan or 'Order Management System' }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="{{ url_for('beranda') }}">{{ pengaturan.nama_perusahaan or 'Nama Perusahaan' }}</a>
+    <nav>
+      <a href="{{ url_for('beranda') }}">Beranda</a>
+      <a href="{{ url_for('buat_pesanan') }}">Pesan Sekarang</a>
+      <a href="{{ url_for('login_admin') }}">Admin</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% with pesan = get_flashed_messages(with_categories=true) %}
+      {% if pesan %}
+        {% for kategori, isi in pesan %}
+          <div class="alert {{ kategori }}">{{ isi }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block isi %}{% endblock %}
+  </main>
+  <footer class="footer">Warkop Jayadi</footer>
+</body>
+</html>

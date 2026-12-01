@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block judul %}Buat Pesanan{% endblock %}
+{% block isi %}
+<div class="page-title">
+  <p class="eyebrow">PEMESANAN</p>
+  <h1>Formulir Pesanan</h1>
+  <p>Pilih metode pemesanan dan isi informasi yang diperlukan.</p>
+</div>
+
+<form method="POST" class="form-card" id="formPesanan">
+  <h2>1. Pilih metode pemesanan</h2>
+  <div class="method-grid">
+    <label class="method-option"><input type="radio" name="metode" value="Pick Up di Outlet" checked><span>Pick Up di Outlet</span></label>
+    <label class="method-option"><input type="radio" name="metode" value="Dine In"><span>Dine In</span></label>
+    <label class="method-option"><input type="radio" name="metode" value="Delivery"><span>Delivery</span></label>
+  </div>
+
+  <h2>2. Informasi pemesan</h2>
+  <div class="form-grid">
+    <label>Nama pemesan<input type="text" name="nama_pemesan" required placeholder="Masukkan nama pemesan"></label>
+    <label id="waktuField" class="hidden">Waktu Dine In<input type="datetime-local" name="waktu_dine_in"></label>
+    <label id="alamatField" class="hidden">Alamat pengiriman<textarea name="alamat" rows="3" placeholder="Masukkan alamat lengkap"></textarea></label>
+    <label id="waField" class="hidden">Nomor WhatsApp<input type="tel" name="whatsapp" placeholder="Contoh: 08xxxxxxxxxx"></label>
+    <label class="full">Catatan tambahan (opsional)<textarea name="catatan" rows="2" placeholder="Catatan untuk pesanan"></textarea></label>
+  </div>
+
+  <div class="section-line"></div>
+  <h2>3. Pilih menu dan quantity</h2>
+  {% if daftar_menu %}
+  <div class="order-list">
+    {% for item in daftar_menu %}
+    <div class="order-row">
+      <div class="order-item">
+        {% if item.foto %}
+          <img src="{{ url_for('static', filename='uploads/' + item.foto) }}" alt="{{ item.nama }}">
+        {% else %}
+          <div class="small-placeholder">Menu</div>
+        {% endif %}
+        <div><strong>{{ item.nama }}</strong><small>{{ item.deskripsi }}</small><span>{{ item.harga|rupiah }}</span></div>
+      </div>
+      <div class="quantity">
+        <label>Qty</label>
+        <input type="hidden" name="menu_id" value="{{ item.id }}">
+        <input class="qty-input" type="number" name="qty" min="0" value="0" data-harga="{{ item.harga }}">
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="total-preview"><span>Perkiraan total</span><strong id="totalPreview">Rp 0</strong></div>
+  <button class="button button-wide" type="submit">Lanjut ke Pembayaran</button>
+  {% else %}
+  <div class="empty-state"><p>Belum ada menu yang ditambahkan oleh admin.</p></div>
+  {% endif %}
+</form>
+
+<script>
+const pilihanMetode = document.querySelectorAll('input[name="metode"]');
+const waktuField = document.getElementById('waktuField');
+const alamatField = document.getElementById('alamatField');
+const waField = document.getElementById('waField');
+
+function aturForm() {
+  const metode = document.querySelector('input[name="metode"]:checked').value;
+  waktuField.classList.toggle('hidden', metode !== 'Dine In');
+  alamatField.classList.toggle('hidden', metode !== 'Delivery');
+  waField.classList.toggle('hidden', metode !== 'Delivery');
+  waktuField.querySelector('input').required = metode === 'Dine In';
+  alamatField.querySelector('textarea').required = metode === 'Delivery';
+  waField.querySelector('input').required = metode === 'Delivery';
+}
+pilihanMetode.forEach(el => el.addEventListener('change', aturForm));
+aturForm();
+
+function formatRupiah(angka) {
+  return 'Rp ' + angka.toLocaleString('id-ID');
+}
+function hitungTotal() {
+  let total = 0;
+  document.querySelectorAll('.qty-input').forEach(input => {
+    total += (parseInt(input.value || 0) * parseInt(input.dataset.harga || 0));
+  });
+  document.getElementById('totalPreview').textContent = formatRupiah(total);
+}
+document.querySelectorAll('.qty-input').forEach(input => input.addEventListener('input', hitungTotal));
+document.getElementById('formPesanan').addEventListener('submit', function(e) {
+  const jumlah = [...document.querySelectorAll('.qty-input')].reduce((sum, input) => sum + Number(input.value || 0), 0);
+  if (jumlah < 1) {
+    e.preventDefault();
+    alert('Pilih minimal satu menu.');
+  }
+});
+</script>
+{% endblock %}

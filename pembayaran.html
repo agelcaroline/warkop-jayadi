@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block judul %}Pembayaran{% endblock %}
+{% block isi %}
+<div class="payment-wrap">
+  <p class="eyebrow">PEMBAYARAN</p>
+  <h1>Selesaikan Pembayaran</h1>
+  <p class="muted">Kode pesanan: <strong>{{ pesanan.kode }}</strong></p>
+  <div class="payment-card">
+    <p>Total pesanan</p>
+    <h2>{{ pesanan.total|rupiah }}</h2>
+    <div class="section-line"></div>
+    <h3>Scan QRIS untuk membayar</h3>
+    {% if pengaturan.gambar_qris %}
+      <img class="qris-image" src="{{ url_for('static', filename='uploads/' + pengaturan.gambar_qris) }}" alt="QRIS pembayaran">
+    {% else %}
+      <div class="qris-placeholder">QRIS belum diunggah oleh admin</div>
+    {% endif %}
+    <p class="timer-label">Selesaikan pembayaran dalam</p>
+    <div id="timer" class="timer">05:00</div>
+    <form method="POST" action="{{ url_for('konfirmasi_pembayaran', kode=pesanan.kode) }}">
+      <button class="button button-wide" type="submit">Saya Sudah Membayar</button>
+    </form>
+    <p class="small-note">Setelah menekan tombol, pembayaran akan menunggu verifikasi admin.</p>
+  </div>
+  <div class="order-summary">
+    <h3>Ringkasan pesanan</h3>
+    {% for item in rincian %}
+      <div class="summary-row"><span>{{ item.nama }} × {{ item.qty }}</span><strong>{{ item.subtotal|rupiah }}</strong></div>
+    {% endfor %}
+    <div class="summary-row total-row"><span>Total</span><strong>{{ pesanan.total|rupiah }}</strong></div>
+  </div>
+</div>
+<script>
+let sisa = 300;
+const timer = document.getElementById('timer');
+function jalankanTimer() {
+  const menit = Math.floor(sisa / 60).toString().padStart(2, '0');
+  const detik = (sisa % 60).toString().padStart(2, '0');
+  timer.textContent = menit + ':' + detik;
+  if (sisa > 0) {
+    sisa--;
+    setTimeout(jalankanTimer, 1000);
+  } else {
+    timer.textContent = 'Waktu habis';
+    timer.classList.add('expired');
+  }
+}
+jalankanTimer();
+</script>
+{% endblock %}
